@@ -1,0 +1,43 @@
+-- CREATE TABLE
+CREATE TABLE students (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  age INTEGER NOT NULL,
+  course TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+output: Success. No rows returned
+
+
+-- INSERT DATA
+INSERT INTO students (name, email, age, course) VALUES
+('Rahul Sharma', 'rahul@gmail.com', 21, 'Computer Science'),
+('Priya Verma', 'priya@gmail.com', 19, 'Information Technology'),
+('Arjun Reddy', 'arjun@gmail.com', 23, 'Mechanical Engineering'),
+('Sneha Patel', 'sneha@gmail.com', 20, 'Computer Science'),
+('Karthik Kumar', 'karthik@gmail.com', 22, 'Civil Engineering'),
+('Neha Singh', 'neha@gmail.com', 18, 'Information Technology');
+
+output: Success. No rows returned
+
+
+-- READ QUERIES
+SELECT * FROM students;
+SELECT * FROM students WHERE age > 20;
+SELECT name, email FROM students;
+SELECT * FROM students WHERE course = 'Computer Science';
+
+-- UPDATE QUERIES
+UPDATE students SET age = 24 WHERE name = 'Rahul Sharma';
+
+output: Success. No rows returned
+
+UPDATE students SET course = 'Data Science' WHERE course = 'Information Technology';
+
+output: Success. No rows returned
+
+-- DELETE QUERIES
+DELETE FROM students WHERE id = 3;
+DELETE FROM students WHERE age < 20;
